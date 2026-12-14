@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BenDoces | Caseirinhos Artesanais</title>
+  <style>
+    :root {
+      --bg: #FFF9F5;
+      --card: #FFFFFF;
+      --primary: #8C4A56; /* Terracota / Rosa Antigo da Logo */
+      --accent: #E8B8A6;  /* Pêssego da Renda */
+      --text: #3B282C;
+      --muted: #7A6368;
+      --whatsapp: #25D366;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 20px 16px 40px; max-width: 480px; margin: 0 auto; }
+    
+    header { text-align: center; margin-bottom: 24px; }
+    header img { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(140,74,86,0.12); }
+    header h1 { font-size: 1.4rem; color: var(--primary); margin-bottom: 4px; }
+    header p { font-size: 0.9rem; color: var(--muted); }
+
+    .section-title { font-size: 0.95rem; font-weight: 700; color: var(--primary); margin: 20px 0 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .item-card {
+      background: var(--card); border: 1px solid #F0DFD8; border-radius: 12px;
+      padding: 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .item-info h3 { font-size: 1rem; margin-bottom: 2px; }
+    .item-info span { font-size: 0.85rem; color: var(--muted); }
+    .item-price { font-weight: 700; color: var(--primary); font-size: 0.95rem; display: block; margin-top: 4px; }
+
+    .qty-control { display: flex; align-items: center; gap: 10px; }
+    .qty-btn {
+      width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--accent);
+      background: var(--bg); color: var(--primary); font-size: 1.2rem; font-weight: bold; cursor: pointer;
+    }
+    .qty-val { font-weight: 700; min-width: 18px; text-align: center; }
+
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; color: var(--text); }
+    input, select {
+      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #E2CEC6;
+      background: var(--card); font-size: 0.95rem; color: var(--text);
+    }
+
+    .summary-box {
+      background: #FDF1EC; border: 1px dashed var(--primary); border-radius: 12px;
+      padding: 14px; margin-top: 20px; text-align: center;
+    }
+    .total-label { font-size: 0.85rem; color: var(--muted); }
+    .total-value { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
+
+    .btn-wpp {
+      width: 100%; background: var(--whatsapp); color: #FFF; border: none; border-radius: 12px;
+      padding: 16px; font-size: 1.05rem; font-weight: 700; margin-top: 16px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.25);
+    }
+    .btn-wpp:active { transform: scale(0.98); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="logo.png" alt="BenDoces">
+    <h1>Caseirinhos BenDoces</h1>
+    <p>Feitos artesanalmente com receita de família</p>
+  </header>
+
+  <div class="section-title">1. Escolha seus Caseirinhos</div>
+  <div id="menu-list"></div>
+
+  <div class="section-title">2. Seus Dados para Entrega</div>
+  <div class="form-group">
+    <label for="nome">Seu Nome</label>
+    <input type="text" id="nome" placeholder="Ex: Maria Silva">
+  </div>
+
+  <div class="form-group">
+    <label for="entrega">Como prefere receber?</label>
+    <select id="entrega" onchange="toggleEndereco()">
+      <option value="Entrega no Bairro / Condomínio">Entrega no Bairro / Condomínio</option>
+      <option value="Retirada na Feira">Retirada na Feira</option>
+    </select>
+  </div>
+
+  <div class="form-group" id="box-endereco">
+    <label for="endereco">Condomínio, Bloco/Apto ou Endereço</label>
+    <input type="text" id="endereco" placeholder="Ex: Cond. Jardins, Bloco B, Apto 202">
+  </div>
+
+  <div class="form-group">
+    <label for="pagamento">Forma de Pagamento</label>
+    <select id="pagamento">
+      <option value="PIX">PIX</option>
+      <option value="Dinheiro">Dinheiro</option>
+      <option value="Cartão">Cartão</option>
+    </select>
+  </div>
+
+  <div class="summary-box">
+    <div class="total-label">Total estimado do pedido</div>
+    <div class="total-value" id="total-display">R$ 0,00</div>
+  </div>
+
+  <button class="btn-wpp" onclick="enviarPedido()">
+    Enviar Pedido pelo WhatsApp
+  </button>
+
+  <script>
+    // CONFIGURAÇÃO RÁPIDA (Edite aqui quando precisar)
+    const WHATSAPP_NUMERO = "5591900000000"; // Coloque DDI + DDD + Número (somente dígitos)
+    
+    const PRODUTOS = [
+      { id: "CEN", nome: "Caseirinho de Cenoura", desc: "Massa fofinha tradicional", preco: 15.00 },
+      { id: "CHO", nome: "Caseirinho de Chocolate", desc: "Cacau 50% bem úmido", preco: 16.00 },
+      { id: "LAR", nome: "Caseirinho de Laranja", desc: "Com suco natural da fruta", preco: 15.00 },
+      { id: "FOR", nome: "Caseirinho Formigueiro", desc: "Massa branca com granulado", preco: 15.00 }
+    ];
+
+    const carrinho = {};
+
+    // Captura a origem pela URL (?src=emb, ?src=cnd, ?src=ig, ?src=gmb)
+    function obterTagOrigem() {
+      const params = new URLSearchParams(window.location.search);
+      const src = (params.get("src") || "dir").toUpperCase();
+      return `[${src}]`;
+    }
+
+    function renderMenu() {
+      const container = document.getElementById("menu-list");
+      container.innerHTML = PRODUTOS.map(p => `
+        <div class="item-card">
+          <div class="item-info">
+            <h3>${p.nome}</h3>
+            <span>${p.desc}</span>
+            <span class="item-price">R$ ${p.preco.toFixed(2).replace('.', ',')}</span>
+          </div>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="alterarQtd('${p.id}', -1)">-</button>
+            <span class="qty-val" id="qtd-${p.id}">0</span>
+            <button class="qty-btn" onclick="alterarQtd('${p.id}', 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function alterarQtd(id, delta) {
+      carrinho[id] = Math.max(0, (carrinho[id] || 0) + delta);
+      document.getElementById(`qtd-${id}`).innerText = carrinho[id];
+      atualizarTotal();
+    }
+
+    function atualizarTotal() {
+      let total = 0;
+      PRODUTOS.forEach(p => { total += (carrinho[p.id] || 0) * p.preco; });
+      document.getElementById("total-display").innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+    }
+
+    function toggleEndereco() {
+      const tipo = document.getElementById("entrega").value;
+      document.getElementById("box-endereco").style.display = tipo.includes("Feira") ? "none" : "block";
+    }
+
+    function enviarPedido() {
+      const itensSelecionados = PRODUTOS.filter(p => (carrinho[p.id] || 0) > 0);
+      if (itensSelecionados.length === 0) {
+        alert("Selecione pelo menos 1 Caseirinho antes de enviar.");
+        return;
+      }
+
+      const nome = document.getElementById("nome").value.trim() || "Não informado";
+      const entrega = document.getElementById("entrega").value;
+      const endereco = document.getElementById("endereco").value.trim();
+      const pagamento = document.getElementById("pagamento").value;
+      const tag = obterTagOrigem();
+
+      let total = 0;
+      const linhasItens = itensSelecionados.map(p => {
+        const qtd = carrinho[p.id];
+        total += qtd * p.preco;
+        return `• ${qtd}x ${p.nome} (${p.id})`;
+      }).join("\n");
+
+      const localTexto = entrega.includes("Feira") ? entrega : `${entrega} (${endereco || "Endereço a combinar"})`;
+
+      const mensagem = 
+`${tag} *Novo Pedido - BenDoces*
+*Cliente:* ${nome}
+*Recebimento:* ${localTexto}
+*Pagamento:* ${pagamento}
+
+*Itens:*
+${linhasItens}
+
+*Total estimado:* R$ ${total.toFixed(2).replace('.', ',')}`;
+
+      const url = `https://wa.me{WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
+      window.open(url, "_blank");
+    }
+
+    renderMenu();
+  </script>
+</body>
+  </html>
+  
