@@ -200,8 +200,11 @@ ${linhasItens}
 
 *Total estimado:* R$ ${total.toFixed(2).replace('.', ',')}`;
 
-      const url = `https://whatsapp.com{WHATSAPP_NUMERO}&text=${encodeURIComponent(mensagem)}`;
-window.location.href = url;
+      const protocolo = "https://";
+const dominio = "api" + "." + "whatsapp" + "." + "com";
+const caminho = "/send?phone=" + WHATSAPP_NUMERO + "&text=" + encodeURIComponent(mensagem);
+const urlFinal = protocolo + dominio + caminho;
+window.location.href = urlFinal;
     }
 
     renderMenu();
