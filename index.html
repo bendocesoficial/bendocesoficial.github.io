@@ -116,10 +116,11 @@
     const WHATSAPP_NUMERO = "5591993088228"; // Coloque DDI + DDD + Número (somente dígitos)
     
     const PRODUTOS = [
-      { id: "CEN", nome: "Caseirinho de Cenoura", desc: "Massa fofinha tradicional", preco: 15.00 },
-      { id: "CHO", nome: "Caseirinho de Chocolate", desc: "Cacau 50% bem úmido", preco: 16.00 },
-      { id: "LAR", nome: "Caseirinho de Laranja", desc: "Com suco natural da fruta", preco: 15.00 },
-      { id: "FOR", nome: "Caseirinho Formigueiro", desc: "Massa branca com granulado", preco: 15.00 }
+      { id: "MIL", nome: "Caseirinho de Milho", desc: "Massa fofinha tradicional", preco: 30.00 },
+      { id: "BRO", nome: "Caseirinho de Beownie", desc: "Cacau 50% bem úmido", preco: 30.00 },
+      { id: "LAR", nome: "Caseirinho de Laranja", desc: "Com suco natural da fruta", preco: 25.00 },
+      { id: "MAR", nome: "Caseirinho de Maracujá", desc: "Com suco natural da fruta", preco: 25.00 },
+      { id: "LIM", nome: "Caseirinho Limão", desc: "Com Limonada natural da fruta", preco: 25.00 }
     ];
 
     const carrinho = {};
@@ -199,7 +200,7 @@ ${linhasItens}
 
 *Total estimado:* R$ ${total.toFixed(2).replace('.', ',')}`;
 
-      const url = `https://wa.me/{WHATSAPP_NUMERO}/?text=${encodeURIComponent(mensagem)}`;
+      const url = `https://wa.me{WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
       window.open(url, "_blank");
     }
 
