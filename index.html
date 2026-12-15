@@ -3,83 +3,64 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BenDoces | Caseirinhos Artesanais</title>
+  <title>BenDoces | Caseirinhos & Confeitaria Artesanal</title>
   <style>
     :root {
       --bg: #FFF9F5;
       --card: #FFFFFF;
-      --primary: #8C4A56; /* Terracota / Rosa Antigo da Logo */
-      --accent: #E8B8A6;  /* Pêssego da Renda */
+      --primary: #8C4A56;
+      --accent: #E8B8A6;
       --text: #3B282C;
       --muted: #7A6368;
       --whatsapp: #25D366;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 20px 16px 40px; max-width: 480px; margin: 0 auto; }
-    
-    header { text-align: center; margin-bottom: 24px; }
-    header img { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(140,74,86,0.12); }
-    header h1 { font-size: 1.4rem; color: var(--primary); margin-bottom: 4px; }
-    header p { font-size: 0.9rem; color: var(--muted); }
-
-    .section-title { font-size: 0.95rem; font-weight: 700; color: var(--primary); margin: 20px 0 10px; text-transform: uppercase; letter-spacing: 0.5px; }
-    
-    .item-card {
-      background: var(--card); border: 1px solid #F0DFD8; border-radius: 12px;
-      padding: 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
-    }
-    .item-info h3 { font-size: 1rem; margin-bottom: 2px; }
-    .item-info span { font-size: 0.85rem; color: var(--muted); }
-    .item-price { font-weight: 700; color: var(--primary); font-size: 0.95rem; display: block; margin-top: 4px; }
-
-    .qty-control { display: flex; align-items: center; gap: 10px; }
-    .qty-btn {
-      width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--accent);
-      background: var(--bg); color: var(--primary); font-size: 1.2rem; font-weight: bold; cursor: pointer;
-    }
+    body { background: var(--bg); color: var(--text); padding: 20px 16px 48px; max-width: 480px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; }
+    header img { width: 108px; height: 108px; border-radius: 50%; object-fit: cover; margin-bottom: 10px; box-shadow: 0 4px 14px rgba(140,74,86,0.14); }
+    header h1 { font-size: 1.45rem; color: var(--primary); margin-bottom: 4px; }
+    header p { font-size: 0.88rem; color: var(--muted); }
+    .badge-local { display: inline-block; background: #FDF1EC; color: var(--primary); font-size: 0.78rem; font-weight: 600; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--accent); margin-top: 8px; }
+    .btn-vcard { width: 100%; background: var(--card); color: var(--primary); border: 1.5px solid var(--primary); border-radius: 12px; padding: 12px 16px; font-size: 0.92rem; font-weight: 700; margin: 14px 0 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .section-title { font-size: 0.92rem; font-weight: 700; color: var(--primary); margin: 24px 0 10px; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #F0DFD8; padding-bottom: 6px; }
+    .item-card { background: var(--card); border: 1px solid #F0DFD8; border-radius: 12px; padding: 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .item-info h3 { font-size: 0.98rem; margin-bottom: 3px; }
+    .item-info span { font-size: 0.82rem; color: var(--muted); display: block; }
+    .item-price { font-weight: 700; color: var(--primary); font-size: 0.95rem; margin-top: 5px; }
+    .qty-control { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .qty-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--accent); background: var(--bg); color: var(--primary); font-size: 1.2rem; font-weight: bold; cursor: pointer; }
     .qty-val { font-weight: 700; min-width: 18px; text-align: center; }
-
     .form-group { margin-bottom: 12px; }
-    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; color: var(--text); }
-    input, select {
-      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #E2CEC6;
-      background: var(--card); font-size: 0.95rem; color: var(--text);
-    }
-
-    .summary-box {
-      background: #FDF1EC; border: 1px dashed var(--primary); border-radius: 12px;
-      padding: 14px; margin-top: 20px; text-align: center;
-    }
-    .total-label { font-size: 0.85rem; color: var(--muted); }
+    label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; }
+    input, select { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #E2CEC6; background: var(--card); font-size: 0.94rem; color: var(--text); }
+    .summary-box { background: #FDF1EC; border: 1px dashed var(--primary); border-radius: 12px; padding: 14px; margin-top: 16px; text-align: center; }
+    .total-label { font-size: 0.82rem; color: var(--muted); }
     .total-value { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
-
-    .btn-wpp {
-      width: 100%; background: var(--whatsapp); color: #FFF; border: none; border-radius: 12px;
-      padding: 16px; font-size: 1.05rem; font-weight: 700; margin-top: 16px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.25);
-    }
-    .btn-wpp:active { transform: scale(0.98); }
+    .btn-wpp { width: 100%; background: var(--whatsapp); color: #FFF; border: none; border-radius: 12px; padding: 15px; font-size: 1rem; font-weight: 700; margin-top: 14px; cursor: pointer; box-shadow: 0 4px 12px rgba(37,211,102,0.25); }
+    .portfolio-card { background: var(--card); border: 1px solid #F0DFD8; border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+    .portfolio-card h3 { font-size: 0.98rem; color: var(--primary); margin-bottom: 4px; }
+    .portfolio-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.4; margin-bottom: 10px; }
+    .btn-quote { background: #FDF1EC; color: var(--primary); border: 1px solid var(--accent); border-radius: 8px; padding: 8px 12px; font-size: 0.84rem; font-weight: 700; cursor: pointer; width: 100%; }
+    footer { text-align: center; margin-top: 32px; font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
   </style>
 </head>
 <body>
-
   <header>
     <img src="logobendoces.png" alt="BenDoces">
-    <h1>Caseirinhos BenDoces</h1>
-    <p>Feitos artesanalmente com receita de família</p>
+    <h1>BenDoces</h1>
+    <p>Caseirinhos & Confeitaria Artesanal</p>
+    <span class="badge-local">Ananindeua / PA • Entregas e Encomendas</span>
+    <button class="btn-vcard" onclick="salvarContato()">Salvar Contato da BenDoces na Agenda</button>
   </header>
 
-  <div class="section-title">1. Escolha seus Caseirinhos</div>
+  <div class="section-title">1. Caseirinhos (Pedido Rápido)</div>
   <div id="menu-list"></div>
 
-  <div class="section-title">2. Seus Dados para Entrega</div>
+  <div class="section-title">2. Dados para Entrega ou Retirada</div>
   <div class="form-group">
     <label for="nome">Seu Nome</label>
     <input type="text" id="nome" placeholder="Ex: Maria Silva">
   </div>
-
   <div class="form-group">
     <label for="entrega">Como prefere receber?</label>
     <select id="entrega" onchange="toggleEndereco()">
@@ -87,12 +68,10 @@
       <option value="Retirada na Feira">Retirada na Feira</option>
     </select>
   </div>
-
   <div class="form-group" id="box-endereco">
     <label for="endereco">Condomínio, Bloco/Apto ou Endereço</label>
-    <input type="text" id="endereco" placeholder="Ex: Cond. Jardins, Bloco B, Apto 202">
+    <input type="text" id="endereco" placeholder="Ex: Condomínio, Bloco e Apto">
   </div>
-
   <div class="form-group">
     <label for="pagamento">Forma de Pagamento</label>
     <select id="pagamento">
@@ -101,115 +80,176 @@
       <option value="Cartão">Cartão</option>
     </select>
   </div>
-
-  <div class="summary-box">
-    <div class="total-label">Total estimado do pedido</div>
-    <div class="total-value" id="total-display">R$ 0,00</div>
+  <div class="form-group">
+    <label for="obs">Alguma observação ou sugestão de sabor?</label>
+    <input type="text" id="obs" placeholder="Opcional">
   </div>
 
-  <button class="btn-wpp" onclick="enviarPedido()">
-    Enviar Pedido pelo WhatsApp
-  </button>
+  <div class="summary-box">
+    <div class="total-label">Total estimado dos Caseirinhos</div>
+    <div class="total-value" id="total-display">R$ 0,00</div>
+  </div>
+  <button class="btn-wpp" onclick="enviarPedido()">Enviar Pedido pelo WhatsApp</button>
 
+  <div class="section-title">3. Encomendas Especiais & Festas</div>
+  <div class="portfolio-card">
+    <h3>Monteiro Lopes Tradicional</h3>
+    <p>O clássico biscoito paraense artesanal, feito com massa amanteigada, cobertura de chocolate e açúcar.</p>
+    <button class="btn-quote" onclick="solicitarOrcamento('Monteiro Lopes Tradicional')">Consultar valores e encomendar</button>
+  </div>
+  <div class="portfolio-card">
+    <h3>Trufas Artesanais</h3>
+    <p>Sabores regionais e clássicos: Cupuaçu, Doce de Leite e Brigadeiro.</p>
+    <button class="btn-quote" onclick="solicitarOrcamento('Trufas Artesanais')">Consultar sabores e valores</button>
+  </div>
+  <div class="portfolio-card">
+    <h3>Docinhos para Eventos e Festas</h3>
+    <p>Brigadeiro, Beijinho e Olho de Sogra feitos sob encomenda para aniversários e confraternizações.</p>
+    <button class="btn-quote" onclick="solicitarOrcamento('Docinhos para Festas')">Solicitar orçamento no WhatsApp</button>
+  </div>
+
+  <footer>
+    <strong>BenDoces Oficial</strong> • Ananindeua, Pará<br>
+    Instagram: @bendoces_oficial<br>
+    <em>Salve nosso contato para acompanhar as fornadas do dia nos Status!</em>
+  </footer>
   <script>
-    // CONFIGURAÇÃO RÁPIDA (Edite aqui quando precisar)
-    const WHATSAPP_NUMERO = "5591993088228"; // Coloque DDI + DDD + Número (somente dígitos)
-    
-    const PRODUTOS = [
-      { id: "MIL", nome: "Caseirinho de Milho", desc: "Massa fofinha tradicional", preco: 30.00 },
-      { id: "BRO", nome: "Caseirinho de Brownie", desc: "Cacau 50% bem úmido", preco: 30.00 },
-      { id: "LAR", nome: "Caseirinho de Laranja", desc: "Com suco natural da fruta", preco: 25.00 },
-      { id: "MAR", nome: "Caseirinho de Maracujá", desc: "Com suco natural da fruta", preco: 25.00 },
-      { id: "LIM", nome: "Caseirinho Limão", desc: "Com Limonada natural da fruta", preco: 25.00 }
+    var WHATSAPP_NUMERO = "5591993088228";
+
+    var PRODUTOS = [
+      { id: "MIL", nome: "Caseirinho de Milho", desc: "Receita tradicional bem cremosa e fofinha", preco: 30.00 },
+      { id: "BRO", nome: "Caseirinho de Brownie", desc: "Intenso em chocolate com casquinha crocante", preco: 30.00 },
+      { id: "LAR", nome: "Caseirinho de Laranja", desc: "Feito com suco natural da fruta", preco: 25.00 },
+      { id: "MAR", nome: "Caseirinho de Maracujá", desc: "Azedinho suave e massa super macia", preco: 25.00 },
+      { id: "LIM", nome: "Caseirinho de Limão", desc: "Refrescante e leve para o café", preco: 25.00 }
     ];
 
-    const carrinho = {};
+    var carrinho = {};
 
-    // Captura a origem pela URL (?src=emb, ?src=cnd, ?src=ig, ?src=gmb)
-   function obterTagOrigem() {
-  const params = new URLSearchParams(window.location.search);
-  const src = (params.get("src") || "cnd").toUpperCase();
-  return `[${src}]`;
-}
+    function obterTagOrigem() {
+      var params = new URLSearchParams(window.location.search);
+      var src = (params.get("src") || "cnd").toUpperCase();
+      return "[" + src + "]";
+    }
 
+    function abrirWhatsApp(textoMensagem) {
+      var protocolo = "https://";
+      var dominio = "api" + "." + "whatsapp" + "." + "com";
+      var caminho = "/send?phone=" + WHATSAPP_NUMERO + "&text=" + encodeURIComponent(textoMensagem);
+      window.location.href = protocolo + dominio + caminho;
+    }
+
+    function salvarContato() {
+      var telFormatado = "+" + WHATSAPP_NUMERO;
+      var vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:BenDoces;Confeitaria;;;",
+        "FN:BenDoces - Caseirinhos e Doces",
+        "ORG:BenDoces",
+        "TEL;TYPE=CELL,VOICE:" + telFormatado,
+        "NOTE:Caseirinhos artesanais, Monteiro Lopes e encomendas em Ananindeua/PA. Instagram: @bendoces_oficial",
+        "END:VCARD"
+      ].join("\r\n");
+
+      var blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+      var urlBlob = URL.createObjectURL(blob);
+      var link = document.createElement("a");
+      link.href = urlBlob;
+      link.download = "BenDoces_Contato.vcf";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(urlBlob);
+    }
 
     function renderMenu() {
-      const container = document.getElementById("menu-list");
-      container.innerHTML = PRODUTOS.map(p => `
-        <div class="item-card">
-          <div class="item-info">
-            <h3>${p.nome}</h3>
-            <span>${p.desc}</span>
-            <span class="item-price">R$ ${p.preco.toFixed(2).replace('.', ',')}</span>
-          </div>
-          <div class="qty-control">
-            <button class="qty-btn" onclick="alterarQtd('${p.id}', -1)">-</button>
-            <span class="qty-val" id="qtd-${p.id}">0</span>
-            <button class="qty-btn" onclick="alterarQtd('${p.id}', 1)">+</button>
-          </div>
-        </div>
-      `).join("");
+      var container = document.getElementById("menu-list");
+      var html = "";
+      for (var i = 0; i < PRODUTOS.length; i++) {
+        var p = PRODUTOS[i];
+        var precoFormatado = p.preco.toFixed(2).replace(".", ",");
+        html += '<div class="item-card">' +
+          '<div class="item-info">' +
+            '<h3>' + p.nome + '</h3>' +
+            '<span>' + p.desc + '</span>' +
+            '<span class="item-price">R$ ' + precoFormatado + '</span>' +
+          '</div>' +
+          '<div class="qty-control">' +
+            '<button class="qty-btn" onclick="alterarQtd(\'' + p.id + '\', -1)">-</button>' +
+            '<span class="qty-val" id="qtd-' + p.id + '">0</span>' +
+            '<button class="qty-btn" onclick="alterarQtd(\'' + p.id + '\', 1)">+</button>' +
+          '</div>' +
+        '</div>';
+      }
+      container.innerHTML = html;
     }
 
     function alterarQtd(id, delta) {
       carrinho[id] = Math.max(0, (carrinho[id] || 0) + delta);
-      document.getElementById(`qtd-${id}`).innerText = carrinho[id];
+      document.getElementById("qtd-" + id).innerText = carrinho[id];
       atualizarTotal();
     }
 
     function atualizarTotal() {
-      let total = 0;
-      PRODUTOS.forEach(p => { total += (carrinho[p.id] || 0) * p.preco; });
-      document.getElementById("total-display").innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+      var total = 0;
+      for (var i = 0; i < PRODUTOS.length; i++) {
+        var p = PRODUTOS[i];
+        total += (carrinho[p.id] || 0) * p.preco;
+      }
+      document.getElementById("total-display").innerText = "R$ " + total.toFixed(2).replace(".", ",");
     }
 
     function toggleEndereco() {
-      const tipo = document.getElementById("entrega").value;
-      document.getElementById("box-endereco").style.display = tipo.includes("Feira") ? "none" : "block";
+      var tipo = document.getElementById("entrega").value;
+      document.getElementById("box-endereco").style.display = tipo.indexOf("Feira") !== -1 ? "none" : "block";
     }
 
     function enviarPedido() {
-      const itensSelecionados = PRODUTOS.filter(p => (carrinho[p.id] || 0) > 0);
-      if (itensSelecionados.length === 0) {
+      var linhasItens = [];
+      var total = 0;
+
+      for (var i = 0; i < PRODUTOS.length; i++) {
+        var p = PRODUTOS[i];
+        var qtd = carrinho[p.id] || 0;
+        if (qtd > 0) {
+          total += qtd * p.preco;
+          linhasItens.push("• " + qtd + "x " + p.nome + " (" + p.id + ")");
+        }
+      }
+
+      if (linhasItens.length === 0) {
         alert("Selecione pelo menos 1 Caseirinho antes de enviar.");
         return;
       }
 
-      const nome = document.getElementById("nome").value.trim() || "Não informado";
-      const entrega = document.getElementById("entrega").value;
-      const endereco = document.getElementById("endereco").value.trim();
-      const pagamento = document.getElementById("pagamento").value;
-      const tag = obterTagOrigem();
+      var nome = document.getElementById("nome").value.trim() || "Não informado";
+      var entrega = document.getElementById("entrega").value;
+      var endereco = document.getElementById("endereco").value.trim();
+      var pagamento = document.getElementById("pagamento").value;
+      var obs = document.getElementById("obs").value.trim();
+      var tag = obterTagOrigem();
 
-      let total = 0;
-      const linhasItens = itensSelecionados.map(p => {
-        const qtd = carrinho[p.id];
-        total += qtd * p.preco;
-        return `• ${qtd}x ${p.nome} (${p.id})`;
-      }).join("\n");
+      var localTexto = entrega.indexOf("Feira") !== -1 ? entrega : entrega + " (" + (endereco || "Endereço a combinar") + ")";
+      var obsTexto = obs ? "\n*Obs:* " + obs : "";
 
-      const localTexto = entrega.includes("Feira") ? entrega : `${entrega} (${endereco || "Endereço a combinar"})`;
+      var mensagem = tag + " *Novo Pedido - BenDoces*\n" +
+        "*Cliente:* " + nome + "\n" +
+        "*Recebimento:* " + localTexto + "\n" +
+        "*Pagamento:* " + pagamento + "\n\n" +
+        "*Itens:*\n" + linhasItens.join("\n") + "\n\n" +
+        "*Total estimado:* R$ " + total.toFixed(2).replace(".", ",") + obsTexto;
 
-      const mensagem = 
-`${tag} *Novo Pedido - BenDoces*
-*Cliente:* ${nome}
-*Recebimento:* ${localTexto}
-*Pagamento:* ${pagamento}
+      abrirWhatsApp(mensagem);
+    }
 
-*Itens:*
-${linhasItens}
-
-*Total estimado:* R$ ${total.toFixed(2).replace('.', ',')}`;
-
-      const protocolo = "https://";
-const dominio = "api" + "." + "whatsapp" + "." + "com";
-const caminho = "/send?phone=" + WHATSAPP_NUMERO + "&text=" + encodeURIComponent(mensagem);
-const urlFinal = protocolo + dominio + caminho;
-window.location.href = urlFinal;
+    function solicitarOrcamento(categoria) {
+      var tag = obterTagOrigem();
+      var mensagem = tag + " Olá, BenDoces! Gostaria de consultar valores e disponibilidade para encomenda de *" + categoria + "*.";
+      abrirWhatsApp(mensagem);
     }
 
     renderMenu();
   </script>
 </body>
-  </html>
-  
+</html>
