@@ -126,11 +126,12 @@
     const carrinho = {};
 
     // Captura a origem pela URL (?src=emb, ?src=cnd, ?src=ig, ?src=gmb)
-    function obterTagOrigem() {
-      const params = new URLSearchParams(window.location.search);
-      const src = (params.get("src") || "dir").toUpperCase();
-      return `[${src}]`;
-    }
+   function obterTagOrigem() {
+  const params = new URLSearchParams(window.location.search);
+  const src = (params.get("src") || "cnd").toUpperCase();
+  return `[${src}]`;
+}
+
 
     function renderMenu() {
       const container = document.getElementById("menu-list");
