@@ -42,6 +42,28 @@
     .portfolio-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.4; margin-bottom: 10px; }
     .btn-quote { background: #FDF1EC; color: var(--primary); border: 1px solid var(--accent); border-radius: 8px; padding: 8px 12px; font-size: 0.84rem; font-weight: 700; cursor: pointer; width: 100%; }
     footer { text-align: center; margin-top: 32px; font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+        .header-actions {
+      display: flex;
+      gap: 8px;
+      margin: 14px 0 8px;
+    }
+    .btn-header {
+      flex: 1;
+      background: var(--card);
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 12px;
+      padding: 11px 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    
   </style>
 </head>
 <body>
@@ -50,7 +72,10 @@
     <h1>BenDoces</h1>
     <p>Caseirinhos & Confeitaria Artesanal</p>
     <span class="badge-local">Ananindeua / PA • Entregas e Encomendas</span>
-    <button class="btn-vcard" onclick="salvarContato()">Salvar Contato da BenDoces na Agenda</button>
+        <div class="header-actions">
+      <button class="btn-header" onclick="salvarContato()">Salvar Contato</button>
+      <button class="btn-header" onclick="abrirInstagram()">Instagram</button>
+    </div>
   </header>
 
   <div class="section-title">1. Caseirinhos (Pedido Rápido)</div>
@@ -141,16 +166,18 @@
 
     function salvarContato() {
       var telFormatado = "+" + WHATSAPP_NUMERO;
-      var vcard = [
+            var vcard = [
         "BEGIN:VCARD",
         "VERSION:3.0",
         "N:BenDoces;Confeitaria;;;",
         "FN:BenDoces - Caseirinhos e Doces",
         "ORG:BenDoces",
         "TEL;TYPE=CELL,VOICE:" + telFormatado,
-        "NOTE:Caseirinhos artesanais, Monteiro Lopes e encomendas em Ananindeua/PA. Instagram: @bendoces_oficial",
+        "URL:https://instagram" + ".com/bendoces_oficial/",
+        "NOTE:Caseirinhos artesanais, Monteiro Lopes e encomendas em Ananindeua/PA.",
         "END:VCARD"
       ].join("\r\n");
+
 
       var blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
       var urlBlob = URL.createObjectURL(blob);
@@ -250,6 +277,13 @@
     }
 
     renderMenu();
+        function abrirInstagram() {
+      var protocolo = "https://";
+      var dominio = "instagram" + "." + "com";
+      var perfil = "/bendoces_oficial/";
+      window.open(protocolo + dominio + perfil, "_blank");
+        }
+    
   </script>
 </body>
 </html>
